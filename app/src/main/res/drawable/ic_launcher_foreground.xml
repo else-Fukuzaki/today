@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Calendar body: white rounded rectangle (18,28)→(90,94), r=12 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,28 H78 A12,12 0 0,1 90,40 V82 A12,12 0 0,1 78,94 H30 A12,12 0 0,1 18,82 V40 A12,12 0 0,1 30,28 Z" />
+
+    <!-- Header strip: deep orange, rounded top corners only -->
+    <path
+        android:fillColor="#E65100"
+        android:pathData="M18,40 A12,12 0 0,1 30,28 H78 A12,12 0 0,1 90,40 V52 H18 Z" />
+
+    <!-- Left ring hook: white circle centered at (36,28) r=7 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M29,28 A7,7 0 0,1 43,28 A7,7 0 0,1 29,28 Z" />
+
+    <!-- Right ring hook: white circle centered at (72,28) r=7 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,28 A7,7 0 0,1 79,28 A7,7 0 0,1 65,28 Z" />
+
+    <!-- Checkmark: deep orange stroke in white body area -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E65100"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M26,70 L44,86 L82,54" />
+
+</vector>

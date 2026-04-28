@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ToDay</string>
+    <string name="today_widget_description">今日のやることをホーム画面に表示します</string>
+</resources>

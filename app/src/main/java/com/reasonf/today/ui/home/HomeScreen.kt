@@ -44,19 +44,22 @@ fun HomeScreen(onSpeak: (String, Locale) -> Unit) {
 
     val locale = if (language == Language.JAPANESE) Locale.JAPANESE else Locale.ENGLISH
     val dateText: String
+    val dayOfWeekText: String
     val timeText: String
     val speakText: String
     val hintText: String
 
     if (language == Language.JAPANESE) {
-        dateText = SimpleDateFormat("M月d日（EEEE）", Locale.JAPANESE).format(now.time)
+        dateText = SimpleDateFormat("M月d日", Locale.JAPANESE).format(now.time)
+        dayOfWeekText = SimpleDateFormat("（EEEE）", Locale.JAPANESE).format(now.time)
         timeText = SimpleDateFormat("ah時mm分", Locale.JAPANESE).format(now.time)
-        speakText = "${dateText}、${timeText}です"
+        speakText = "${dateText}${dayOfWeekText}、${timeText}です"
         hintText = "タップして読み上げ"
     } else {
-        dateText = SimpleDateFormat("EEEE, MMMM d", Locale.ENGLISH).format(now.time)
+        dateText = SimpleDateFormat("MMMM d", Locale.ENGLISH).format(now.time)
+        dayOfWeekText = SimpleDateFormat("EEEE", Locale.ENGLISH).format(now.time)
         timeText = SimpleDateFormat("h:mm a", Locale.ENGLISH).format(now.time)
-        speakText = "Today is $dateText. The time is $timeText."
+        speakText = "Today is $dayOfWeekText, $dateText. The time is $timeText."
         hintText = "Tap to read aloud"
     }
 
@@ -99,6 +102,13 @@ fun HomeScreen(onSpeak: (String, Locale) -> Unit) {
                     Text(
                         text = dateText,
                         style = MaterialTheme.typography.displayMedium,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = dayOfWeekText,
+                        style = MaterialTheme.typography.displaySmall,
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onBackground,
                     )

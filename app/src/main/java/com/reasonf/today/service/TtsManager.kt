@@ -7,28 +7,28 @@ import java.util.Locale
 class TtsManager(context: Context) {
 
     private var tts: TextToSpeech? = null
-    private var pendingMessage: String? = null
+    private var pending: Pair<String, Locale>? = null
     private var isReady = false
 
     init {
         tts = TextToSpeech(context.applicationContext) { status ->
             if (status == TextToSpeech.SUCCESS) {
-                val result = tts?.setLanguage(Locale.JAPANESE)
-                if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                    tts?.setLanguage(Locale.getDefault())
-                }
                 tts?.setSpeechRate(0.85f)
                 isReady = true
-                pendingMessage?.let { speak(it) }
-                pendingMessage = null
+                pending?.let { (text, locale) -> speak(text, locale) }
+                pending = null
             }
         }
     }
 
-    fun speak(text: String) {
+    fun speak(text: String, locale: Locale = Locale.JAPANESE) {
         if (!isReady) {
-            pendingMessage = text
+            pending = text to locale
             return
+        }
+        val result = tts?.setLanguage(locale)
+        if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+            tts?.setLanguage(Locale.getDefault())
         }
         tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, null)
     }

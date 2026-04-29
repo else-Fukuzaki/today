@@ -2,11 +2,14 @@ package com.reasonf.today.ui.home
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,9 +28,12 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+private enum class Language { JAPANESE, ENGLISH }
+
 @Composable
-fun HomeScreen(onSpeak: (String) -> Unit) {
+fun HomeScreen(onSpeak: (String, Locale) -> Unit) {
     var now by remember { mutableStateOf(Calendar.getInstance()) }
+    var language by remember { mutableStateOf(Language.JAPANESE) }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -36,47 +42,81 @@ fun HomeScreen(onSpeak: (String) -> Unit) {
         }
     }
 
-    val dateText = SimpleDateFormat("M月d日（EEEE）", Locale.JAPANESE).format(now.time)
-    val timeText = SimpleDateFormat("ah時mm分", Locale.JAPANESE).format(now.time)
-    val speakText = "${dateText}、${timeText}です"
+    val locale = if (language == Language.JAPANESE) Locale.JAPANESE else Locale.ENGLISH
+    val dateText: String
+    val timeText: String
+    val speakText: String
+    val hintText: String
+
+    if (language == Language.JAPANESE) {
+        dateText = SimpleDateFormat("M月d日（EEEE）", Locale.JAPANESE).format(now.time)
+        timeText = SimpleDateFormat("ah時mm分", Locale.JAPANESE).format(now.time)
+        speakText = "${dateText}、${timeText}です"
+        hintText = "タップして読み上げ"
+    } else {
+        dateText = SimpleDateFormat("EEEE, MMMM d", Locale.ENGLISH).format(now.time)
+        timeText = SimpleDateFormat("h:mm a", Locale.ENGLISH).format(now.time)
+        speakText = "Today is $dateText. The time is $timeText."
+        hintText = "Tap to read aloud"
+    }
 
     Surface(
         modifier = Modifier
             .fillMaxSize()
-            .clickable { onSpeak(speakText) },
+            .clickable { onSpeak(speakText, locale) },
         color = MaterialTheme.colorScheme.background,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 24.dp, vertical = 48.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Spacer(Modifier.height(0.dp))
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
+        Box(modifier = Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 48.dp, end = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(
-                    text = dateText,
-                    style = MaterialTheme.typography.displayMedium,
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onBackground,
+                FilterChip(
+                    selected = language == Language.JAPANESE,
+                    onClick = { language = Language.JAPANESE },
+                    label = { Text("日本語") },
                 )
-                Spacer(Modifier.height(24.dp))
-                Text(
-                    text = timeText,
-                    style = MaterialTheme.typography.displayLarge,
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.primary,
+                FilterChip(
+                    selected = language == Language.ENGLISH,
+                    onClick = { language = Language.ENGLISH },
+                    label = { Text("English") },
                 )
             }
-            Text(
-                text = "タップして読み上げ",
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 24.dp, vertical = 48.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Spacer(Modifier.height(0.dp))
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        text = dateText,
+                        style = MaterialTheme.typography.displayMedium,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                    Spacer(Modifier.height(24.dp))
+                    Text(
+                        text = timeText,
+                        style = MaterialTheme.typography.displayLarge,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                Text(
+                    text = hintText,
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

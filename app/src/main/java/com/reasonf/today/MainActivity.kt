@@ -16,7 +16,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ToDayTheme {
-                HomeScreen(onSpeak = { ttsManager.speak(it) })
+                HomeScreen(onSpeak = { text, locale -> ttsManager.speak(text, locale) })
             }
         }
     }

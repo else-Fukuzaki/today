@@ -50,8 +50,8 @@ fun HomeScreen(onSpeak: (String, Locale) -> Unit) {
     val hintText: String
 
     if (language == Language.JAPANESE) {
-        dateText = SimpleDateFormat("M月d日", Locale.JAPANESE).format(now.time)
-        dayOfWeekText = SimpleDateFormat("（EEEE）", Locale.JAPANESE).format(now.time)
+        dateText = SimpleDateFormat("yyyy年M月d日", Locale.JAPANESE).format(now.time)
+        dayOfWeekText = SimpleDateFormat("EEEE", Locale.JAPANESE).format(now.time)
         timeText = SimpleDateFormat("ah時mm分", Locale.JAPANESE).format(now.time)
         speakText = "${dateText}${dayOfWeekText}、${timeText}です"
         hintText = "タップして読み上げ"

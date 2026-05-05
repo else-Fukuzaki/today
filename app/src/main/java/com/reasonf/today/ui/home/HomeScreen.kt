@@ -37,8 +37,8 @@ fun HomeScreen(onSpeak: (String, Locale) -> Unit) {
 
     LaunchedEffect(Unit) {
         while (true) {
-            delay(60_000L)
             now = Calendar.getInstance()
+            delay(60_000L)
         }
     }
 
@@ -95,7 +95,6 @@ fun HomeScreen(onSpeak: (String, Locale) -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Spacer(Modifier.height(0.dp))
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {

@@ -7,8 +7,8 @@ import java.util.Locale
 class TtsManager(context: Context) {
 
     private var tts: TextToSpeech? = null
-    private var pending: Pair<String, Locale>? = null
-    private var isReady = false
+    @Volatile private var pending: Pair<String, Locale>? = null
+    @Volatile private var isReady = false
 
     init {
         tts = TextToSpeech(context.applicationContext) { status ->
